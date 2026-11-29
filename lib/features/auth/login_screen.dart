@@ -462,6 +462,27 @@ class _LoginScreenState extends State<LoginScreen> {
                   ],
                 ),
               ),
+              const SizedBox(height: 16),
+              Center(
+                child: TextButton.icon(
+                  onPressed: () {
+                    widget.onAuthenticated(
+                      'Invitado MODO',
+                      email: 'invitado@modo.pe',
+                      isGoogle: false,
+                    );
+                  },
+                  icon: const Icon(Icons.person_outline, size: 15, color: muted),
+                  label: const Text(
+                    'Continuar como invitado',
+                    style: TextStyle(
+                      color: muted,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ),
               if (kIsWeb) ...[
                 const SizedBox(height: 20),
                 Center(
