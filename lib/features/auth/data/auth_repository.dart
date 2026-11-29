@@ -193,6 +193,11 @@ class AuthRepository {
 
   static String formatAuthError(Object error) {
     if (error is FirebaseAuthException) {
+      final msg = error.message ?? '';
+      if (error.code == 'configuration-not-found' ||
+          msg.contains('CONFIGURATION_NOT_FOUND')) {
+        return 'El proveedor de Correo/Contraseña no está habilitado en Firebase Console (Authentication > Sign-in method).';
+      }
       switch (error.code) {
         case 'user-not-found':
         case 'wrong-password':
@@ -211,6 +216,10 @@ class AuthRepository {
         default:
           return error.message ?? 'Error de autenticación (${error.code}).';
       }
+    }
+    final str = error.toString();
+    if (str.contains('CONFIGURATION_NOT_FOUND')) {
+      return 'El proveedor de Correo/Contraseña no está habilitado en Firebase Console.';
     }
     return 'Ocurrió un error inesperado al autenticar: $error';
   }

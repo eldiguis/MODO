@@ -1,6 +1,6 @@
 # Configuración de Google OAuth y Huellas SHA-256 en Firebase
 
-Este documento detalla la configuración técnica para habilitar **Google Sign-In** tanto en la aplicación Android (Flutter) como en el panel web administrativo (desplegado en Vercel) para el proyecto Firebase `huillcamezaedgardgabriel`.
+Este documento detalla la configuración técnica para habilitar **Google Sign-In** tanto en la aplicación Android (Flutter) como en el panel web administrativo (desplegado en Vercel o Firebase Hosting) para el proyecto Firebase `modo-31d0e`.
 
 ---
 
@@ -30,7 +30,7 @@ Keystore: `~/.android/debug.keystore` (Alias: `androiddebugkey`)
 
 ## 2. Registro en Firebase Console (Paso a Paso para Android)
 
-1. Ingresa a [Firebase Console](https://console.firebase.google.com/) y selecciona el proyecto **`huillcamezaedgardgabriel`**.
+1. Ingresa a [Firebase Console](https://console.firebase.google.com/) y selecciona el proyecto **`modo-31d0e`**.
 2. Dirígete a **Project Settings (Configuración del proyecto)** haciendo clic en el engranaje ⚙️ junto a *Project Overview*.
 3. En la pestaña **General**, desplázate hacia abajo hasta la sección **Tus apps**.
 4. Selecciona tu app Android (`com.example.flutter_application_1`).
@@ -69,8 +69,8 @@ Keystore: `~/.android/debug.keystore` (Alias: `androiddebugkey`)
 2. Verifica que estén presentes:
    - `localhost`
    - `127.0.0.1`
-   - `huillcamezaedgardgabriel.firebaseapp.com`
-   - `huillcamezaedgardgabriel.web.app`
+   - `modo-31d0e.firebaseapp.com`
+   - `modo-31d0e.web.app`
 3. Haz clic en **Agregar dominio** e ingresa los dominios donde desplegarás la web:
    - `modoweb-flame.vercel.app`
    - Tu subdominio de Vercel (por ejemplo `tu-proyecto.vercel.app`).

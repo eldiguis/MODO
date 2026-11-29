@@ -218,7 +218,7 @@ class Garment {
           ) ??
           '',
       tag: _stringValue(data['tag'] ?? data['etiqueta']) ?? category,
-      store: _stringValue(
+      store: _normalizeStoreId(_stringValue(
         data['store'] ??
             data['storeId'] ??
             data['store_id'] ??
@@ -227,7 +227,7 @@ class Garment {
             data['tiendaId'] ??
             data['tienda_id'] ??
             data['tiendaNombre'],
-      ) ?? '',
+      )),
       sizes: parsedSizes,
       color: colorStr,
       colors: parsedColors,
@@ -236,6 +236,14 @@ class Garment {
       fit: fitStr,
       description: descStr,
     );
+  }
+
+  static String _normalizeStoreId(String? raw) {
+    if (raw == null || raw.isEmpty) return 'store_real_plaza_huancayo';
+    if (raw == 'store_jockey') return 'store_real_plaza_huancayo';
+    if (raw == 'store_salaverry') return 'store_open_plaza_huancayo';
+    if (raw == 'store_san_miguel') return 'store_plaza_constitucion';
+    return raw;
   }
 
   static String? _stringValue(Object? value) {

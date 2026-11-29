@@ -46,6 +46,15 @@ void main() {
       expect(msg, 'Error de red. Revisa tu conexión a internet.');
     });
 
+    test('formats configuration-not-found error correctly', () {
+      final error = FirebaseAuthException(
+        code: 'configuration-not-found',
+        message: 'An internal error has occurred. [ CONFIGURATION_NOT_FOUND ]',
+      );
+      final msg = AuthRepository.formatAuthError(error);
+      expect(msg, contains('Firebase Console'));
+    });
+
     test('formats unknown errors safely', () {
       final error = Exception('Algo falló');
       final msg = AuthRepository.formatAuthError(error);
