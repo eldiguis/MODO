@@ -141,21 +141,38 @@ class _ShopShellState extends State<ShopShell> {
     catalogLoading = true;
     catalogError = null;
     catalogSubscription = ProductCatalogRepository().watchProducts().listen(
-      (items) {
+      (items) async {
+        if (!mounted) return;
+        List<Garment> finalItems = items;
+        if (finalItems.isEmpty) {
+          final localSeed = await ProductCatalogRepository.loadLocalSeedGarments();
+          if (localSeed.isNotEmpty) {
+            finalItems = localSeed;
+          }
+        }
         if (!mounted) return;
         setState(() {
           catalogProducts
             ..clear()
-            ..addAll(items);
+            ..addAll(finalItems);
           catalogLoading = false;
           catalogError = null;
         });
       },
-      onError: (Object error) {
+      onError: (Object error) async {
+        if (!mounted) return;
+        final localSeed = await ProductCatalogRepository.loadLocalSeedGarments();
         if (!mounted) return;
         setState(() {
           catalogLoading = false;
-          catalogError = 'No se pudo leer la colección productos de Firebase.';
+          if (localSeed.isNotEmpty) {
+            catalogProducts
+              ..clear()
+              ..addAll(localSeed);
+            catalogError = null;
+          } else {
+            catalogError = 'No se pudo leer la colección productos de Firebase.';
+          }
         });
       },
     );

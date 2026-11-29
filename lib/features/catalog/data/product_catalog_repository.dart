@@ -1,5 +1,7 @@
+import 'dart:convert';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart' show rootBundle;
 
 import '../models/garment.dart';
 
@@ -51,6 +53,28 @@ class ProductCatalogRepository {
     : _source = source ?? FirestoreProductCatalogDataSource();
 
   final ProductCatalogDataSource _source;
+
+  static List<Garment>? _cachedSeed;
+
+  static Future<List<Garment>> loadLocalSeedGarments({String? category}) async {
+    if (_cachedSeed != null && _cachedSeed!.isNotEmpty) {
+      if (category == null || category.toLowerCase() == 'todo') return _cachedSeed!;
+      return _cachedSeed!.where((p) => p.category == category).toList(growable: false);
+    }
+    try {
+      final jsonString = await rootBundle.loadString('assets/seed_products.json');
+      final list = json.decode(jsonString) as List<dynamic>;
+      _cachedSeed = list
+          .whereType<Map<String, dynamic>>()
+          .map((data) => Garment.fromMap(id: data['id']?.toString() ?? '', data: data))
+          .toList(growable: false);
+      if (category == null || category.toLowerCase() == 'todo') return _cachedSeed!;
+      return _cachedSeed!.where((p) => p.category == category).toList(growable: false);
+    } catch (e) {
+      debugPrint('[Catalog] Failed to load local seed garments: $e');
+      return const [];
+    }
+  }
 
   Stream<List<Garment>> watchProducts({String? category}) {
     return _source.watchDocuments().map((documents) {
